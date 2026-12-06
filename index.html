@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сергей Хомченко — Теневой Аудитор & Архитектор Стратегических Решений</title>
+  <meta name="description" content="Теневой аудит слепых зон мышления фаундера, декомпозиция тупиков бизнеса и внедрение автономных ИИ-архитектур. Инженерный подход без компромиссов.">
+  
+  <!-- Inline SVG Favicon (No 404) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111215'/%3E%3Cpath d='M8 24L16 8L24 24H19L16 17L13 24H8Z' fill='%23D97706'/%3E%3Ccircle cx='16' cy='13' r='2' fill='%2338BDF8'/%3E%3C/svg%3E">
+
+  <!-- Стили и шрифты лежат в проекте, внешних запросов нет.
+       styles/app.min.css собирается из styles/app.css командой npm run build -->
+  <link rel="preload" href="fonts/inter-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/app.min.css">
+</head>
+<body class="bg-canvas text-ink-main antialiased selection:bg-amber-500/20 selection:text-amber-400">
+
+  <!-- ==========================================
+       ВЕРТИКАЛЬНАЯ ТЛЕЮЩАЯ ЯНТАРНАЯ НИТЬ (ПРОГРЕСС)
+       ========================================== -->
+  <aside aria-label="Индикатор прогресса чтения" class="fixed right-2 sm:right-4 md:right-6 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center pointer-events-none">
+    <div class="text-[10px] font-mono text-ink-subtle mb-2 tracking-widest" id="scroll-percentage">00%</div>
+    <div class="w-[2px] h-44 sm:h-56 md:h-64 bg-white/[0.08] relative rounded-full overflow-hidden">
+      <div id="progress-thread" class="absolute top-0 left-0 w-full bg-linear-to-b from-amber-500 to-amber-400 rounded-full transition-[height] duration-75 ease-out shadow-[0_0_8px_#D97706]" style="height: 0%;"></div>
+    </div>
+    <div class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-2 animate-pulse shadow-[0_0_6px_#D97706]" title="Текущий статус"></div>
+  </aside>
+
+  <!-- ==========================================
+       ШАПКА И НАВИГАЦИЯ
+       ========================================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-[#111215]/90 backdrop-blur-md border-b border-white/[0.06] transition-colors duration-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Логотип / Монограмма -->
+      <a href="#hero" class="flex items-center gap-3 group min-h-11">
+        <div class="w-10 h-10 rounded-lg bg-surface border border-white/[0.1] flex items-center justify-center font-mono font-bold text-amber-500 group-hover:border-amber-500/50 transition-colors shadow-xs">
+          СХ
+        </div>
+        <div class="flex flex-col">
+          <span class="font-semibold tracking-tight text-ink-main group-hover:text-white transition-colors text-sm sm:text-base">Сергей Хомченко</span>
+          <span class="text-[11px] font-mono text-ink-muted uppercase tracking-wider flex items-center gap-1.5">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Теневой Аудитор
+          </span>
+        </div>
+      </a>
+
+      <!-- Десктоп-меню -->
+      <nav class="hidden md:flex items-center gap-6 lg:gap-8" aria-label="Основная навигация">
+        <a href="#story" class="py-1.5 text-xs lg:text-sm text-ink-muted hover:text-ink-main transition-colors font-medium">История</a>
+        <a href="#directions" class="py-1.5 text-xs lg:text-sm text-ink-muted hover:text-ink-main transition-colors font-medium">Векторы</a>
+        <a href="#method" class="py-1.5 text-xs lg:text-sm text-ink-muted hover:text-ink-main transition-colors font-medium">Метод</a>
+        <a href="#cases" class="py-1.5 text-xs lg:text-sm text-ink-muted hover:text-ink-main transition-colors font-medium">Кейсы</a>
+        <a href="#stack" class="py-1.5 text-xs lg:text-sm text-ink-muted hover:text-ink-main transition-colors font-medium">Стек</a>
+      </nav>
+
+      <!-- Правый блок: кнопка CTA и мобильный бургер -->
+      <div class="flex items-center gap-4">
+        <a href="#cta" class="hidden sm:inline-flex items-center justify-center h-10 px-5 rounded-full bg-amber-500 hover:bg-amber-400 text-canvas font-medium text-xs sm:text-sm transition-[background-color,transform] duration-150 active:scale-95 shadow-amber-glow">
+          Запросить разбор
+        </a>
+
+        <!-- Мобильная кнопка меню -->
+        <button id="mobile-menu-btn" class="md:hidden w-11 h-11 rounded-lg bg-surface border border-white/[0.08] flex items-center justify-center text-ink-main hover:text-white" aria-label="Открыть меню навигации" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Мобильное выпадающее меню -->
+    <div id="mobile-menu" class="hidden md:hidden border-b border-white/[0.08] bg-surface px-4 pt-3 pb-6 space-y-3">
+      <a href="#story" class="block py-3 text-sm text-ink-muted hover:text-white">01 // История пересборки</a>
+      <a href="#directions" class="block py-3 text-sm text-ink-muted hover:text-white">02 // Ключевые векторы</a>
+      <a href="#method" class="block py-3 text-sm text-ink-muted hover:text-white">03 // Фундаментальный метод</a>
+      <a href="#cases" class="block py-3 text-sm text-ink-muted hover:text-white">04 // Реализованные кейсы</a>
+      <a href="#stack" class="block py-3 text-sm text-ink-muted hover:text-white">05 // Технологический стек</a>
+      <a href="#cta" class="block mt-4 text-center py-3 rounded-full bg-amber-500 text-canvas font-medium text-sm">Запросить разбор ситуации</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==========================================
+         СЕКЦИЯ 01: HERO
+         ========================================== -->
+    <section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-grid-pattern">
+      <!-- Фоновый радиальный градиент -->
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-amber-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          
+          <!-- Левая колонка: Текст и позиционирование -->
+          <div class="lg:col-span-7 flex flex-col items-start">
+            
+            <!-- Мета-бейдж -->
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-white/[0.08] text-xs font-mono text-ink-muted mb-6">
+              <span class="w-2 h-2 rounded-full bg-amber-500 shadow-[0_0_6px_#D97706]"></span>
+              <span>STRATEGIC AUDIT &amp; AI ARCHITECTURE</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] sm:leading-none mb-6">
+              Сергей Хомченко
+              <span class="block text-xl sm:text-2xl lg:text-3xl font-medium text-amber-500 mt-2 font-mono">
+                // Теневой Аудитор первых лиц
+              </span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-ink-muted leading-relaxed sm:leading-7 max-w-2xl mb-8">
+              Вскрываю когнитивные слепые зоны собственников, декомпозирую системные тупики и проектирую автономные ИИ-архитектуры. Бескомпромиссная инженерная правда там, где классический консалтинг бессилен.
+            </p>
+
+            <!-- Ключевые бейджи-факты -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full mb-8 font-mono">
+              <div class="p-3 rounded-xl bg-surface border border-white/[0.08]">
+                <div class="text-amber-500 font-semibold text-sm sm:text-base">15+ лет</div>
+                <div class="text-[11px] text-ink-muted mt-0.5">инженерии систем</div>
+              </div>
+              <div class="p-3 rounded-xl bg-surface border border-white/[0.08]">
+                <div class="text-cyan-400 font-semibold text-sm sm:text-base">&gt;50M$</div>
+                <div class="text-[11px] text-ink-muted mt-0.5">аудит оборота</div>
+              </div>
+              <div class="p-3 rounded-xl bg-surface border border-white/[0.08]">
+                <div class="text-white font-semibold text-sm sm:text-base">0%</div>
+                <div class="text-[11px] text-ink-muted mt-0.5">компромиссов</div>
+              </div>
+              <div class="p-3 rounded-xl bg-surface border border-white/[0.08]">
+                <div class="text-emerald-400 font-semibold text-sm sm:text-base">NDA</div>
+                <div class="text-[11px] text-ink-muted mt-0.5">полная тайна</div>
+              </div>
+            </div>
+
+            <!-- Действия -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
+              <a href="#cta" class="inline-flex items-center justify-center h-12 px-8 rounded-full bg-amber-500 hover:bg-amber-400 text-canvas font-semibold text-sm transition-[background-color,transform] duration-150 active:scale-95 shadow-amber-glow">
+                Запросить теневой разбор
+              </a>
+              <a href="#cases" class="inline-flex items-center justify-center h-12 px-6 rounded-full bg-surface hover:bg-surface-elevated border border-white/[0.1] text-ink-main font-medium text-sm transition-colors">
+                Изучить доказательства
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Правая колонка: Визуальный слот Hero -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-md">
+              
+              <!-- Декоративная рамка с углами -->
+              <div class="relative rounded-2xl overflow-hidden border border-white/[0.1] bg-surface shadow-2xl">
+                <img 
+                  src="images/hero.webp" 
+                  alt="Сергей Хомченко — Теневой Аудитор" 
+                  width="1200" 
+                  height="1500"
+                  class="w-full h-auto aspect-[4/5] object-cover filter contrast-[1.05]"
+                  loading="eager"
+                  fetchpriority="high"
+                >
+                <!-- Градиентное затемнение внизу -->
+                <div class="absolute inset-0 bg-linear-to-t from-surface via-transparent to-transparent opacity-60"></div>
+                
+                <!-- Статусный бейдж поверх изображения -->
+                <div class="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-surface/90 backdrop-blur-md border border-white/[0.1] flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="relative flex h-2.5 w-2.5">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+                    </span>
+                    <span class="text-xs font-mono text-ink-main">SESSION STATUS: ACTIVE</span>
+                  </div>
+                  <span class="text-[10px] font-mono text-cyan-400 uppercase">SYS_ENG_v4.2</span>
+                </div>
+              </div>
+
+              <!-- Тонкие технологические метки по периметру -->
+              <div class="absolute -top-3 -right-3 text-[10px] font-mono text-ink-subtle">LOC // 55.7558° N</div>
+              <div class="absolute -bottom-3 -left-3 text-[10px] font-mono text-ink-subtle">ID // KHOMCHENKO_S</div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦИЯ 02: STORY (ЛИЧНАЯ ИСТОРИЯ)
+         ========================================== -->
+    <section id="story" class="py-24 border-t border-white/[0.06] bg-canvas relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Заголовок секции -->
+        <div class="mb-16">
+          <div class="text-xs font-mono text-amber-500 uppercase tracking-widest mb-2">02 // ЛИЧНАЯ ИСТОРИЯ ПЕРЕСБОРКИ</div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+            От иллюзии контроля к инженерной истине
+          </h2>
+          <p class="text-ink-muted text-base sm:text-lg mt-3 max-w-2xl">
+            Как пятнадцать лет тушения корпоративных пожаров привели к созданию методики теневого аудита без прикрас.
+          </p>
+        </div>
+
+        <!-- Центральная цитата-манифест -->
+        <div class="p-6 sm:p-8 rounded-2xl bg-surface border-l-4 border-l-amber-500 border border-white/[0.08] mb-16 shadow-card">
+          <blockquote class="text-lg sm:text-xl font-medium text-white italic leading-relaxed sm:leading-7">
+            «Система не способна исцелить себя теми же методами, которые завели её в тупик. Чтобы преодолеть фатальную слепую зону, лидеру необходим внешний наблюдатель с абсолютным иммунитетом к корпоративным иллюзиям».
+          </blockquote>
+          <div class="mt-4 flex items-center gap-3">
+            <div class="w-8 h-[1px] bg-amber-500"></div>
+            <span class="text-xs font-mono text-ink-muted uppercase">Сергей Хомченко, манифест Теневого Аудита</span>
+          </div>
+        </div>
+
+        <!-- Сетка: изображение + 3 акта -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Левый слот: story.webp -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-white/[0.08] bg-surface relative shadow-xl">
+              <img 
+                src="images/story.webp" 
+                alt="Личная история пересборки Сергея Хомченко" 
+                width="1600" 
+                height="1000"
+                class="w-full h-auto aspect-[16/10] object-cover"
+                loading="lazy"
+              >
+              <div class="p-4 border-t border-white/[0.08] bg-surface-elevated flex justify-between items-center text-xs font-mono text-ink-muted">
+                <span>ХРОНИКА ТРАНСФОРМАЦИИ</span>
+                <span class="text-amber-500">2014 → 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Правый блок: 3 акта -->
+          <div class="lg:col-span-7 space-y-8">
+            
+            <!-- Акт I -->
+            <div class="reveal-on-scroll relative pl-8 border-l border-white/[0.1]">
+              <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-surface border-2 border-amber-500"></div>
+              <span class="text-xs font-mono text-amber-500 uppercase tracking-wider">Акт I (2014–2019)</span>
+              <h3 class="text-lg font-semibold text-white mt-1">Иллюзия всемогущества и цена ручного управления</h3>
+              <p class="text-sm text-ink-muted leading-relaxed mt-2">
+                Годы масштабирования через сверхчеловеческие усилия. Рост выручки сопровождался пропорциональным ростом энтропии. Когда каждый операционный узел завязан на волю одного человека, система неизбежно входит в режим непрерывного микрокризиса.
+              </p>
+            </div>
+
+            <!-- Акт II -->
+            <div class="reveal-on-scroll relative pl-8 border-l border-white/[0.1]">
+              <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-surface border-2 border-cyan-400"></div>
+              <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider">Акт II (2020–2022)</span>
+              <h3 class="text-lg font-semibold text-white mt-1">Точка слома: деконструкция когнитивных ловушек</h3>
+              <p class="text-sm text-ink-muted leading-relaxed mt-2">
+                Осознание ключевого закона: 90% операционных проблем — это проекция психологических защит собственника. Отказ от ложного контроля, изучение теории сложных систем и переход к математически строгим алгоритмам принятия решений.
+              </p>
+            </div>
+
+            <!-- Акт III -->
+            <div class="reveal-on-scroll relative pl-8 border-l border-white/[0.1]">
+              <div class="absolute -left-2 top-0 w-4 h-4 rounded-full bg-surface border-2 border-emerald-400"></div>
+              <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider">Акт III (2023–н.в.)</span>
+              <h3 class="text-lg font-semibold text-white mt-1">Синтез: Автономные ИИ-агенты и Теневой Аудит</h3>
+              <p class="text-sm text-ink-muted leading-relaxed mt-2">
+                Слияние когнитивной инженерии с генеративными агентными сетями. Вместо найма дорогостоящей бюрократии — архитектура саморегулирующихся процессов. Закрытое сопровождение лидеров технологического сектора.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦИЯ 03: DIRECTIONS (4 ВЕКТОРА)
+         ========================================== -->
+    <section id="directions" class="py-24 border-t border-white/[0.06] bg-[#14161A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="mb-16">
+          <div class="text-xs font-mono text-amber-500 uppercase tracking-widest mb-2">03 // КЛЮЧЕВЫЕ ВЕКТОРЫ</div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+            Четыре вектора приложения рычага
+          </h2>
+          <p class="text-ink-muted text-base sm:text-lg mt-3 max-w-2xl">
+            Комплексное воздействие на структуру бизнеса — от ментальных моделей фаундера до программного кода.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          
+          <!-- Вектор 1 -->
+          <div class="reveal-on-scroll p-8 rounded-2xl bg-surface border border-white/[0.08] hover:border-amber-500/40 transition-colors shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-canvas border border-white/[0.1] flex items-center justify-center text-amber-500 mb-6 font-mono text-lg font-bold">
+              01
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Аудит мышления фаундера</h3>
+            <p class="text-sm text-ink-muted leading-relaxed mb-4">
+              Вскрытие неосознаваемых паттернов, страхов делегирования и искажений оценки рисков. Разрыв порочных кругов, когда лидер сам становится главным тормозом масштабирования компании.
+            </p>
+            <ul class="text-xs font-mono text-ink-muted space-y-2 border-t border-white/[0.06] pt-4">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                Диагностика тупиков принятия решений
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                Устранение «синдрома пожарного»
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                Стресс-тест стратегических гипотез
+              </li>
+            </ul>
+          </div>
+
+          <!-- Вектор 2 -->
+          <div class="reveal-on-scroll p-8 rounded-2xl bg-surface border border-white/[0.08] hover:border-cyan-400/40 transition-colors shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-canvas border border-white/[0.1] flex items-center justify-center text-cyan-400 mb-6 font-mono text-lg font-bold">
+              02
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">ИИ-архитектура &amp; Автономные Агенты</h3>
+            <p class="text-sm text-ink-muted leading-relaxed mb-4">
+              Проектирование и развёртывание мультиагентных конвейеров, берущих на себя рутинный анализ, клиентские коммуникации, контроль качества и генерацию отчётности в режиме 24/7.
+            </p>
+            <ul class="text-xs font-mono text-ink-muted space-y-2 border-t border-white/[0.06] pt-4">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                RAG-системы на закрытых корпоративных данных
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                Автономные цепочки принятия решений (Agents)
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                Сокращение операционных издержек до 60%
+              </li>
+            </ul>
+          </div>
+
+          <!-- Вектор 3 -->
+          <div class="reveal-on-scroll p-8 rounded-2xl bg-surface border border-white/[0.08] hover:border-emerald-400/40 transition-colors shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-canvas border border-white/[0.1] flex items-center justify-center text-emerald-400 mb-6 font-mono text-lg font-bold">
+              03
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Системная инженерия процессов</h3>
+            <p class="text-sm text-ink-muted leading-relaxed mb-4">
+              Очистка бизнес-процессов от избыточных звеньев по методологии Теории ограничений систем (TOC). Превращение хаотичной деятельности команды в отлаженный конвейер с понятными KPI.
+            </p>
+            <ul class="text-xs font-mono text-ink-muted space-y-2 border-t border-white/[0.06] pt-4">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Поиск и расшивка ключевого бутылочного горлышка
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Сквозная алгоритмизация цепочки создания ценности
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                Устранение зависимости от незаменимых людей
+              </li>
+            </ul>
+          </div>
+
+          <!-- Вектор 4 -->
+          <div class="reveal-on-scroll p-8 rounded-2xl bg-surface border border-white/[0.08] hover:border-purple-400/40 transition-colors shadow-card">
+            <div class="w-12 h-12 rounded-xl bg-canvas border border-white/[0.1] flex items-center justify-center text-purple-400 mb-6 font-mono text-lg font-bold">
+              04
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Менторинг первых лиц</h3>
+            <p class="text-sm text-ink-muted leading-relaxed mb-4">
+              Формат персонального «теневого советника» для владельцев бизнеса. Регулярный спарринг перед ключевыми сделками, разбор кризисов в совете директоров и стратегическая калибровка.
+            </p>
+            <ul class="text-xs font-mono text-ink-muted space-y-2 border-t border-white/[0.06] pt-4">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                Безопасное пространство без корпоративных масок
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                Управление личной энергией и профилактика выгорания
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-400"></span>
+                Абсолютная конфиденциальность по протоколу NDA
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦИЯ 04: METHOD (3 ПРИНЦИПА)
+         ========================================== -->
+    <section id="method" class="py-24 border-t border-white/[0.06] bg-canvas relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="mb-16">
+          <div class="text-xs font-mono text-amber-500 uppercase tracking-widest mb-2">04 // ФУНДАМЕНТАЛЬНЫЙ МЕТОД</div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+            Три аксиомы антихрупкого управления
+          </h2>
+          <p class="text-ink-muted text-base sm:text-lg mt-3 max-w-2xl">
+            Принципы, на которых строится каждый аудит и исключающие возможность самообмана.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Принцип 1 -->
+          <div class="reveal-on-scroll p-8 rounded-2xl bg-surface border border-white/[0.08] relative overflow-hidden">
+            <div class="text-5xl font-mono font-bold text-white/[0.05] absolute top-4 right-4 select-none">01</div>
+            <div class="w-3 h-3 rounded-full bg-amber-500 mb-6 shadow-[0_0_8px_#D97706]"></div>
+            <h3 class="text-xl font-bold text-white mb-3">Беспощадная правда</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              Диагностика не имеет смысла, если она щадит самолюбие заказчика. Я называю вещи своими именами: где система деградирует, где фаундер прячется за второстепенными делами, и какие решения саботируются изнутри.
+            </p>
+          </div>
+
+          <!-- Принцип 2 -->
+          <div class="reveal-on-scroll p-8 rounded-2xl bg-surface border border-white/[0.08] relative overflow-hidden">
+            <div class="text-5xl font-mono font-bold text-white/[0.05] absolute top-4 right-4 select-none">02</div>
+            <div class="w-3 h-3 rounded-full bg-cyan-400 mb-6 shadow-[0_0_8px_#38BDF8]"></div>
+            <h3 class="text-xl font-bold text-white mb-3">Технологический рычаг</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              Нельзя решать проблемы масштабирования простым раздуванием фонда оплаты труда. Архитектура строится вокруг автономных систем: код и нейросети работают быстрее, дешевле и без человеческого фактора.
+            </p>
+          </div>
+
+          <!-- Принцип 3 -->
+          <div class="reveal-on-scroll p-8 rounded-2xl bg-surface border border-white/[0.08] relative overflow-hidden">
+            <div class="text-5xl font-mono font-bold text-white/[0.05] absolute top-4 right-4 select-none">03</div>
+            <div class="w-3 h-3 rounded-full bg-emerald-400 mb-6 shadow-[0_0_8px_#34D399]"></div>
+            <h3 class="text-xl font-bold text-white mb-3">Конечный результат</h3>
+            <p class="text-sm text-ink-muted leading-relaxed">
+              Оплата не за время созвонов и не за объём красивых презентаций. Единственный критерий успеха — конкретные измеримые изменения: рост маржинальности, спасённые часы жизни лидера и устойчивость бизнеса.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦИЯ 05: CASES (4 ИНТЕРАКТИВНЫХ КЕЙСА)
+         ========================================== -->
+    <section id="cases" class="py-24 border-t border-white/[0.06] bg-[#14161A]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div>
+            <div class="text-xs font-mono text-amber-500 uppercase tracking-widest mb-2">05 // ДОКАЗАТЕЛЬСТВА И ФАКТЫ</div>
+            <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+              Разобранные тупики и метрики
+            </h2>
+            <p class="text-ink-muted text-base sm:text-lg mt-3 max-w-2xl">
+              Примеры системных трансформаций. Нажмите «Подробнее о кейсе» для раскрытия полной декомпозиции.
+            </p>
+          </div>
+          <div class="text-xs font-mono text-ink-muted">
+            ПОД ДЕЙСТВИЕМ NDA // ДАННЫЕ АНОНИМИЗИРОВАНЫ
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Кейс 1 -->
+          <article class="reveal-on-scroll rounded-2xl bg-surface border border-white/[0.08] overflow-hidden flex flex-col group hover:border-amber-500/40 transition-colors shadow-card">
+            <div class="relative overflow-hidden aspect-[3/2] bg-canvas">
+              <img 
+                src="images/case-1.webp" 
+                alt="Кейс 01: Аудит слепых зон в финтехе" 
+                width="1200" 
+                height="800"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              >
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-canvas/80 backdrop-blur-md border border-white/[0.1] text-[11px] font-mono text-amber-500">
+                CASE // FINTECH B2B
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">Аудит слепых зон в FinTech холдинге</h3>
+                <p class="text-sm text-ink-muted line-clamp-2 mb-4">
+                  Стагнация на протяжении 18 месяцев при обороте 420 млн руб. Паралич решений между основателем и топ-менеджментом.
+                </p>
+                <div class="flex items-center gap-4 text-xs font-mono mb-6">
+                  <span class="text-emerald-400 font-semibold">+38% EBITDA</span>
+                  <span class="text-ink-subtle">|</span>
+                  <span class="text-amber-500 font-semibold">25 ч/нед высвобождено</span>
+                </div>
+              </div>
+              <button 
+                type="button" 
+                class="open-case-btn w-full h-11 rounded-xl bg-surface-elevated hover:bg-surface-hover border border-white/[0.1] text-xs font-medium text-ink-main hover:text-white transition-colors flex items-center justify-center gap-2"
+                data-case-id="case-1"
+              >
+                <span>Подробнее о кейсе</span>
+                <span class="font-mono text-amber-500">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Кейс 2 -->
+          <article class="reveal-on-scroll rounded-2xl bg-surface border border-white/[0.08] overflow-hidden flex flex-col group hover:border-cyan-400/40 transition-colors shadow-card">
+            <div class="relative overflow-hidden aspect-[3/2] bg-canvas">
+              <img 
+                src="images/case-2.webp" 
+                alt="Кейс 02: ИИ-конвейер для EdTech" 
+                width="1200" 
+                height="800"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              >
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-canvas/80 backdrop-blur-md border border-white/[0.1] text-[11px] font-mono text-cyan-400">
+                CASE // EDTECH PLATFORM
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">ИИ-конвейер проверки ДЗ и поддержки</h3>
+                <p class="text-sm text-ink-muted line-clamp-2 mb-4">
+                  15 000 активных студентов. Затраты на кураторов сжигали маржу, а время ответа достигало 6 часов, обваливая LTV.
+                </p>
+                <div class="flex items-center gap-4 text-xs font-mono mb-6">
+                  <span class="text-cyan-400 font-semibold">-72% затрат кураторов</span>
+                  <span class="text-ink-subtle">|</span>
+                  <span class="text-emerald-400 font-semibold">Ответ за 45 сек</span>
+                </div>
+              </div>
+              <button 
+                type="button" 
+                class="open-case-btn w-full h-11 rounded-xl bg-surface-elevated hover:bg-surface-hover border border-white/[0.1] text-xs font-medium text-ink-main hover:text-white transition-colors flex items-center justify-center gap-2"
+                data-case-id="case-2"
+              >
+                <span>Подробнее о кейсе</span>
+                <span class="font-mono text-cyan-400">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Кейс 3 -->
+          <article class="reveal-on-scroll rounded-2xl bg-surface border border-white/[0.08] overflow-hidden flex flex-col group hover:border-amber-500/40 transition-colors shadow-card">
+            <div class="relative overflow-hidden aspect-[3/2] bg-canvas">
+              <img 
+                src="images/case-3.webp" 
+                alt="Кейс 03: Пересборка мышления фаундера" 
+                width="1200" 
+                height="800"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              >
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-canvas/80 backdrop-blur-md border border-white/[0.1] text-[11px] font-mono text-amber-500">
+                CASE // E-COMMERCE GROUP
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">Деконструкция микроменеджмента в E-com</h3>
+                <p class="text-sm text-ink-muted line-clamp-2 mb-4">
+                  Холдинг из 3 брендов. Собственник согласовывал каждый счёт, периодические кассовые разрывы и выгорание.
+                </p>
+                <div class="flex items-center gap-4 text-xs font-mono mb-6">
+                  <span class="text-amber-500 font-semibold">90% выход из рутины</span>
+                  <span class="text-ink-subtle">|</span>
+                  <span class="text-emerald-400 font-semibold">EBITDA 11% → 23%</span>
+                </div>
+              </div>
+              <button 
+                type="button" 
+                class="open-case-btn w-full h-11 rounded-xl bg-surface-elevated hover:bg-surface-hover border border-white/[0.1] text-xs font-medium text-ink-main hover:text-white transition-colors flex items-center justify-center gap-2"
+                data-case-id="case-3"
+              >
+                <span>Подробнее о кейсе</span>
+                <span class="font-mono text-amber-500">→</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Кейс 4 -->
+          <article class="reveal-on-scroll rounded-2xl bg-surface border border-white/[0.08] overflow-hidden flex flex-col group hover:border-cyan-400/40 transition-colors shadow-card">
+            <div class="relative overflow-hidden aspect-[3/2] bg-canvas">
+              <img 
+                src="images/case-4.webp" 
+                alt="Кейс 04: Автоматизация клиентского пути" 
+                width="1200" 
+                height="800"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              >
+              <div class="absolute top-3 left-3 px-2.5 py-1 rounded bg-canvas/80 backdrop-blur-md border border-white/[0.1] text-[11px] font-mono text-cyan-400">
+                CASE // MEDTECH &amp; CLINICS
+              </div>
+            </div>
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="text-xl font-bold text-white mb-2">Автономные голосовые агенты первичного приёма</h3>
+                <p class="text-sm text-ink-muted line-clamp-2 mb-4">
+                  Сеть клиник превентивной медицины. Потеря 35% вечерних лидов из-за перегрузки колл-центра.
+                </p>
+                <div class="flex items-center gap-4 text-xs font-mono mb-6">
+                  <span class="text-emerald-400 font-semibold">Конверсия 28% → 64%</span>
+                  <span class="text-ink-subtle">|</span>
+                  <span class="text-cyan-400 font-semibold">0 потерянных лидов</span>
+                </div>
+              </div>
+              <button 
+                type="button" 
+                class="open-case-btn w-full h-11 rounded-xl bg-surface-elevated hover:bg-surface-hover border border-white/[0.1] text-xs font-medium text-ink-main hover:text-white transition-colors flex items-center justify-center gap-2"
+                data-case-id="case-4"
+              >
+                <span>Подробнее о кейсе</span>
+                <span class="font-mono text-cyan-400">→</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦИЯ 06: STACK (ТЕХНОЛОГИЧЕСКИЙ АРСЕНАЛ)
+         ========================================== -->
+    <section id="stack" class="py-24 border-t border-white/[0.06] bg-canvas">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="mb-16">
+          <div class="text-xs font-mono text-amber-500 uppercase tracking-widest mb-2">06 // АРСЕНАЛ И ИНСТРУМЕНТЫ</div>
+          <h2 class="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+            Технологический фундамент
+          </h2>
+          <p class="text-ink-muted text-base sm:text-lg mt-3 max-w-2xl">
+            Синтез передовых генеративных моделей, надёжного инженерного кода и фундаментальных когнитивных фреймворков.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Колонка 1: LLM & Agents -->
+          <div class="reveal-on-scroll p-6 rounded-2xl bg-surface border border-white/[0.08]">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-lg bg-canvas border border-amber-500/30 flex items-center justify-center text-amber-500 font-mono font-bold text-sm">
+                AI
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">LLM &amp; Multi-Agents</h3>
+                <span class="text-xs font-mono text-ink-muted">Генеративный интеллект</span>
+              </div>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm text-ink-muted">
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>Claude 3.5 Sonnet / Opus</span>
+                <span class="font-mono text-amber-500 text-[10px]">REASONING</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>DeepSeek R1 / V3</span>
+                <span class="font-mono text-amber-500 text-[10px]">OPEN-WEIGHTS</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>LangGraph &amp; AutoGen</span>
+                <span class="font-mono text-ink-subtle text-[10px]">ORCHESTRATION</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>RAG &amp; Vector Databases</span>
+                <span class="font-mono text-ink-subtle text-[10px]">QDRANT / PGVECTOR</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>Model Context Protocol (MCP)</span>
+                <span class="font-mono text-cyan-400 text-[10px]">INTEGRATIONS</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Колонка 2: Automation & Code -->
+          <div class="reveal-on-scroll p-6 rounded-2xl bg-surface border border-white/[0.08]">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-lg bg-canvas border border-cyan-400/30 flex items-center justify-center text-cyan-400 font-mono font-bold text-sm">
+                DEV
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">Automation &amp; Code</h3>
+                <span class="text-xs font-mono text-ink-muted">Инженерный каркас</span>
+              </div>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm text-ink-muted">
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>Python &amp; TypeScript</span>
+                <span class="font-mono text-cyan-400 text-[10px]">CORE LANGUAGES</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>n8n / Temporal / Webhooks</span>
+                <span class="font-mono text-cyan-400 text-[10px]">EVENT-DRIVEN</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>Supabase &amp; PostgreSQL</span>
+                <span class="font-mono text-ink-subtle text-[10px]">SECURE RLS</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>Docker &amp; Linux VPS</span>
+                <span class="font-mono text-ink-subtle text-[10px]">ISOLATED ENVS</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>Playwright / DevTools MCP</span>
+                <span class="font-mono text-emerald-400 text-[10px]">HEADLESS QA</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Колонка 3: Cognitive Frameworks -->
+          <div class="reveal-on-scroll p-6 rounded-2xl bg-surface border border-white/[0.08]">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-10 h-10 rounded-lg bg-canvas border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-mono font-bold text-sm">
+                MIND
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white">Cognitive Frameworks</h3>
+                <span class="text-xs font-mono text-ink-muted">Модели мышления</span>
+              </div>
+            </div>
+            <ul class="space-y-3 text-xs sm:text-sm text-ink-muted">
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>First Principles Thinking</span>
+                <span class="font-mono text-emerald-400 text-[10px]">ФУНДАМЕНТ</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>Теория ограничений (TOC)</span>
+                <span class="font-mono text-emerald-400 text-[10px]">ГОЛДРАТТ</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>Кибернетика систем</span>
+                <span class="font-mono text-ink-subtle text-[10px]">ВИХРИ &amp; ПЕТЛИ</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>Концепция Антихрупкости</span>
+                <span class="font-mono text-ink-subtle text-[10px]">Н. ТАЛЕБ</span>
+              </li>
+              <li class="p-3 rounded-lg bg-surface-elevated border border-white/[0.04] flex items-center justify-between">
+                <span>Деконструкция когнитивных защит</span>
+                <span class="font-mono text-amber-500 text-[10px]">ПСИХОЛОГИЯ ЛИДЕРА</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦИЯ 07: CTA & СВЯЗЬ
+         ========================================== -->
+    <section id="cta" class="py-24 border-t border-white/[0.06] bg-[#14161A] relative">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-white/[0.08] text-xs font-mono text-amber-500 mb-4">
+            <span>07 // СТРАТЕГИЧЕСКАЯ СЕССИЯ</span>
+          </div>
+          <h2 class="text-3xl sm:text-5xl font-bold text-white tracking-tight">
+            Запросить закрытый теневой разбор
+          </h2>
+          <p class="text-ink-muted text-base sm:text-lg mt-4 max-w-xl mx-auto">
+            60 минут тет-а-тет с препарированием вашей ситуации. Без продаж и общих фраз — только архитектурная декомпозиция тупика и готовый план действий.
+          </p>
+        </div>
+
+        <!-- Способ связи. Сайт статический (GitHub Pages), сервера нет, поэтому вместо
+             формы — прямая ссылка в Telegram: заявки не теряются, персональные данные не собираются. -->
+        <div class="p-6 sm:p-10 rounded-2xl bg-surface border border-white/[0.08] shadow-2xl">
+          <div class="flex flex-col items-center text-center gap-6">
+            <p class="text-ink-muted text-base sm:text-lg leading-relaxed max-w-xl">
+              В сообщении укажите, как к вам обращаться, и в чём задача.
+            </p>
+            <a
+              href="https://t.me/serezhe"
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center justify-center w-full sm:w-auto min-h-14 px-8 rounded-full bg-amber-500 hover:bg-amber-400 text-canvas font-bold text-sm sm:text-base transition-[background-color,transform] duration-150 active:scale-[0.98] shadow-amber-glow"
+            >
+              Написать в Telegram
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       ПОДВАЛ (FOOTER)
+       ========================================== -->
+  <footer class="py-12 border-t border-white/[0.06] bg-canvas text-xs text-ink-muted">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      
+      <!-- Левый блок: Автор и статус -->
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-surface border border-white/[0.1] flex items-center justify-center font-mono font-bold text-amber-500 text-xs">
+          СХ
+        </div>
+        <div>
+          <span class="font-semibold text-ink-main block">Сергей Хомченко</span>
+          <span class="text-[11px] font-mono text-ink-subtle">Теневой Аудитор &amp; ИИ-Архитектор</span>
+        </div>
+      </div>
+
+      <!-- Центральный блок: Ссылки и комплаенс -->
+      <div class="flex flex-wrap items-center justify-center gap-6 text-center">
+        <a href="privacy.html" class="inline-flex items-center min-h-11 md:min-h-0 hover:text-ink-main transition-colors underline">Политика конфиденциальности</a>
+        <span>•</span>
+        <span class="text-ink-subtle">Соглашение о неразглашении (NDA)</span>
+        <span>•</span>
+        <a href="#hero" class="inline-flex items-center min-h-11 md:min-h-0 hover:text-amber-500 transition-colors font-mono">Наверх ↑</a>
+      </div>
+
+      <!-- Правый блок: Копирайт -->
+      <div class="font-mono text-ink-subtle text-[11px] text-center md:text-right">
+        © 2026 Сергей Хомченко. Все права защищены.
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       LIGHTBOX МОДАЛЬНОЕ ОКНО ДЛЯ КЕЙСОВ
+       ========================================== -->
+  <div 
+    id="case-lightbox" 
+    class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6" 
+    role="dialog" 
+    aria-modal="true" 
+    aria-labelledby="modal-case-title"
+  >
+    <div class="relative w-full max-w-3xl rounded-2xl bg-surface border border-white/[0.1] shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      
+      <!-- Кнопка закрытия -->
+      <button 
+        id="close-lightbox-btn" 
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-canvas/80 border border-white/[0.1] text-ink-muted hover:text-white flex items-center justify-center transition-colors"
+        aria-label="Закрыть окно кейса"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <!-- Контейнер со скроллом -->
+      <div class="overflow-y-auto p-6 sm:p-8 space-y-6">
+        
+        <!-- Слот изображения кейса -->
+        <div class="rounded-xl overflow-hidden border border-white/[0.08] bg-canvas relative">
+          <img id="modal-case-img" src="images/case-1.webp" alt="" class="w-full h-auto aspect-[16/9] object-cover">
+          <div id="modal-case-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded bg-canvas/90 backdrop-blur-md border border-white/[0.1] text-xs font-mono text-amber-500">
+            CASE AUDIT
+          </div>
+        </div>
+
+        <!-- Заголовок и подзаголовок -->
+        <div>
+          <h2 id="modal-case-title" class="text-xl sm:text-2xl font-bold text-white mb-2"></h2>
+          <p id="modal-case-subtitle" class="text-sm font-mono text-cyan-400"></p>
+        </div>
+
+        <!-- Блок 1: Ситуация и тупик -->
+        <div class="p-4 rounded-xl bg-canvas border border-white/[0.06]">
+          <h3 class="text-xs font-mono uppercase text-ink-muted tracking-wider mb-2">Слепая зона и системный тупик:</h3>
+          <p id="modal-case-problem" class="text-sm text-ink-main leading-relaxed"></p>
+        </div>
+
+        <!-- Блок 2: Архитектурное решение -->
+        <div class="p-4 rounded-xl bg-canvas border border-white/[0.06]">
+          <h3 class="text-xs font-mono uppercase text-ink-muted tracking-wider mb-2">Реализованный архитектурный рычаг:</h3>
+          <p id="modal-case-solution" class="text-sm text-ink-main leading-relaxed"></p>
+        </div>
+
+        <!-- Блок 3: Измеримые метрики -->
+        <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
+          <h3 class="text-xs font-mono uppercase text-amber-500 tracking-wider mb-2">Зафиксированный результат:</h3>
+          <p id="modal-case-metrics" class="text-sm font-bold text-white leading-relaxed"></p>
+        </div>
+
+        <!-- Действие внутри модалки -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.08]">
+          <span class="text-xs font-mono text-ink-muted">Хотите разобрать похожую ситуацию?</span>
+          <a href="#cta" id="modal-cta-btn" class="w-full sm:w-auto px-6 py-2.5 rounded-full bg-amber-500 hover:bg-amber-400 text-canvas font-semibold text-xs transition-colors text-center">
+            Записаться на аудит
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==========================================
+       VANILLA JAVASCRIPT (ЧИСТАЯ ЛОГИКА)
+       ========================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // --- 1. ВЕРТИКАЛЬНАЯ ТЛЕЮЩАЯ ЯНТАРНАЯ НИТЬ (ПРОГРЕСС СКРОЛЛА) ---
+      const progressThread = document.getElementById('progress-thread');
+      const scrollPercentage = document.getElementById('scroll-percentage');
+
+      const updateScrollProgress = () => {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = scrollHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / scrollHeight) * 100)) : 0;
+        
+        if (progressThread) {
+          progressThread.style.height = `${progress}%`;
+        }
+        if (scrollPercentage) {
+          scrollPercentage.textContent = `${Math.round(progress).toString().padStart(2, '0')}%`;
+        }
+      };
+
+      window.addEventListener('scroll', updateScrollProgress, { passive: true });
+      updateScrollProgress();
+
+      // --- 2. МОБИЛЬНОЕ МЕНЮ НАВИГАЦИИ ---
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+          mobileBtn.setAttribute('aria-expanded', !isExpanded);
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        // Закрытие мобильного меню по клику на якорные ссылки
+        mobileMenu.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // --- 3. ИНТЕРАКТИВНЫЙ LIGHTBOX ДЛЯ КЕЙСОВ ---
+      const caseData = {
+        'case-1': {
+          title: 'Аудит слепых зон в FinTech холдинге',
+          subtitle: 'B2B FINTECH // ОБОРОТ 420 МЛН РУБ/ГОД',
+          img: 'images/case-1.webp',
+          badge: 'КЕЙС 01 // FINTECH',
+          problem: 'Компания застряла на плато в течение 18 месяцев. Собственник считал проблемой низкую квалификацию отдела продаж. При аудите выявлен паралич принятия решений на стыке IT и продуктовой команды: 70% времени уходило на обслуживание непрофильных клиентов.',
+          solution: 'Проведён глубокий теневой аудит управленческих коммуникаций. Закрыты 3 убыточных сателлитных направления, перестроена матрица ответственности топ-менеджмента и внедрён алгоритмический скоринг лидов.',
+          metrics: '+38% роста чистой прибыли за первые 4 месяца; фаундер высвободил 25 рабочих часов в неделю, полностью выйдя из операционного тушения пожаров.'
+        },
+        'case-2': {
+          title: 'ИИ-конвейер проверки ДЗ и персонального тьюторинга',
+          subtitle: 'EDTECH PLATFORM // 15 000+ АКТИВНЫХ СТУДЕНТОВ',
+          img: 'images/case-2.webp',
+          badge: 'КЕЙС 02 // EDTECH',
+          problem: 'Штат из 45 кураторов не справлялся с потоком практических заданий. Среднее время проверки составляло 6.5 часов. Студенты остывали, отток на первом месяце обучения превышал 32%, сжигая маркетинговый бюджет.',
+          solution: 'Спроектирована и внедрена мультиагентная система на базе локальных LLM и RAG с индексацией всей базы знаний курса. Агенты мгновенно анализируют код и домашние работы, выдают конструктивный фидбек и передают человеку только пограничные случаи (5%).',
+          metrics: 'Сокращение расходов на кураторский штат на 72%; время проверки ДЗ сократилось до 45 секунд; показатель NPS вырос на 19 процентных пунктов.'
+        },
+        'case-3': {
+          title: 'Деконструкция микроменеджмента в E-Commerce',
+          subtitle: 'E-COMMERCE HOLDING // 3 БРЕНДА, 80+ СОТРУДНИКОВ',
+          img: 'images/case-3.webp',
+          badge: 'КЕЙС 03 // E-COMMERCE',
+          problem: 'Фаундер лично согласовывал 100% закупок и маркетинговых бюджетов от 50 000 руб. Это создавало искусственный тромб в поставках к высокому сезону и приводило к систематическим кассовым разрывам.',
+          solution: '8-недельный теневой трекинг собственника. Демонтаж психологических барьеров делегирования, внедрение строгой алгоритмической модели ценообразования и автоматического лимитирования расходов по формуле Cash Flow.',
+          metrics: 'Собственник вышел из рутинных операционных согласований на 90%; кассовые разрывы ликвидированы; показатель EBITDA вырос с 11% до 23% за 2 квартала.'
+        },
+        'case-4': {
+          title: 'Автономные голосовые и текстовые агенты первичного приёма',
+          subtitle: 'СЕТЬ КЛИНИК ПРЕВЕНТИВНОЙ МЕДИЦИНЫ',
+          img: 'images/case-4.webp',
+          badge: 'КЕЙС 04 // MEDTECH',
+          problem: 'Потеря до 35% входящих обращений в нерабочее время и в часы пиковых нагрузок. Человеческий колл-центр путал протоколы врачей и допускал регулярные ошибки при записи в МИС.',
+          solution: 'Развёрнуты ИИ-агенты первого контакта (голосовой и мессенджер-пайплайн) с безупречным знанием 140+ медицинских нозологий, возможностью интеллектуальной квалификации и прямой интеграцией в медицинскую CRM.',
+          metrics: 'Конверсия из заявки в фактический визит в клинику выросла с 28% до 64%; 0 потерянных лидов в вечернее и ночное время; окупаемость проекта — 21 день.'
+        }
+      };
+
+      const lightbox = document.getElementById('case-lightbox');
+      const closeBtn = document.getElementById('close-lightbox-btn');
+      const modalImg = document.getElementById('modal-case-img');
+      const modalBadge = document.getElementById('modal-case-badge');
+      const modalTitle = document.getElementById('modal-case-title');
+      const modalSubtitle = document.getElementById('modal-case-subtitle');
+      const modalProblem = document.getElementById('modal-case-problem');
+      const modalSolution = document.getElementById('modal-case-solution');
+      const modalMetrics = document.getElementById('modal-case-metrics');
+      const modalCta = document.getElementById('modal-cta-btn');
+
+      let lastFocusedElement = null;
+
+      const openLightbox = (caseId) => {
+        const data = caseData[caseId];
+        if (!data || !lightbox) return;
+
+        lastFocusedElement = document.activeElement;
+
+        modalImg.src = data.img;
+        modalImg.alt = data.title;
+        modalBadge.textContent = data.badge;
+        modalTitle.textContent = data.title;
+        modalSubtitle.textContent = data.subtitle;
+        modalProblem.textContent = data.problem;
+        modalSolution.textContent = data.solution;
+        modalMetrics.textContent = data.metrics;
+
+        lightbox.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      };
+
+      const closeLightbox = () => {
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+        lightbox.classList.add('hidden');
+        document.body.style.overflow = '';
+        if (lastFocusedElement) {
+          lastFocusedElement.focus();
+        }
+      };
+
+      document.querySelectorAll('.open-case-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const caseId = e.currentTarget.getAttribute('data-case-id');
+          openLightbox(caseId);
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeLightbox);
+      }
+
+      if (lightbox) {
+        lightbox.addEventListener('click', (e) => {
+          if (e.target === lightbox) {
+            closeLightbox();
+          }
+        });
+      }
+
+      if (modalCta) {
+        modalCta.addEventListener('click', () => {
+          closeLightbox();
+        });
+      }
+
+      // Закрытие по Escape
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeLightbox();
+        }
+      });
+
+      // --- 4. ПЛАВНЫЙ СКРОЛЛ И REVEAL НА АНИМАЦИЯХ ПОЯВЛЕНИЯ ---
+      const revealElements = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealElements.forEach(el => observer.observe(el));
+      } else {
+        revealElements.forEach(el => el.classList.add('is-visible'));
+      }
+    });
+  </script>
+
+</body>
+</html>
