@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Сергей Хомченко — разбор характера по чертам лица и психософия</title>
-  <meta name="description" content="Помогаю понять, как ты устроен: разбор характера по 26 чертам лица и расстановка жизненных приоритетов. Без эзотерики и «успешного успеха» — понятная инструкция к самому себе.">
+  <meta name="description" content="Помогаю понять, как ты устроен: разбор характера по 26 чертам лица и психософия. Без эзотерики и «успешного успеха» — понятная инструкция к самому себе.">
 
   <!-- Превью для мессенджеров: абсолютные адреса на живой домен -->
   <meta property="og:type" content="website">
@@ -21,6 +21,69 @@
   <meta name="twitter:description" content="Понятная инструкция к самому себе: 26 черт лица, психософия, книга «Горящая верёвка».">
   <meta name="twitter:image" content="https://typology-auditorre.github.io/images/og-preview.jpg">
 
+  <link rel="canonical" href="https://typology-auditorre.github.io/">
+  <meta name="theme-color" content="#111215">
+  <meta property="og:site_name" content="Тень Сергея">
+  <meta property="og:image:alt" content="Сергей Хомченко — разбор характера по чертам лица и психософия">
+
+  <!-- Микроразметка для поисковиков: человек, сайт, книга, услуги -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://typology-auditorre.github.io/#person",
+        "name": "Сергей Хомченко",
+        "url": "https://typology-auditorre.github.io/",
+        "image": "https://typology-auditorre.github.io/images/hero-real.webp",
+        "description": "Практик по разбору характера по 26 чертам лица и расстановке жизненных приоритетов (психософия). Автор канала «Тень Сергея» и книги «Горящая верёвка».",
+        "knowsAbout": ["нейротипология", "психософия", "разбор характера по чертам лица"],
+        "sameAs": [
+          "https://t.me/shadow_auditor",
+          "https://t.me/serezhe",
+          "https://www.youtube.com/@Shadow_Profiler",
+          "https://www.tiktok.com/@sergios_do"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://typology-auditorre.github.io/#website",
+        "url": "https://typology-auditorre.github.io/",
+        "name": "Сергей Хомченко — Тень Сергея",
+        "inLanguage": "ru-RU",
+        "publisher": { "@id": "https://typology-auditorre.github.io/#person" }
+      },
+      {
+        "@type": "Book",
+        "@id": "https://typology-auditorre.github.io/book.html#book",
+        "name": "Горящая верёвка",
+        "url": "https://typology-auditorre.github.io/book.html",
+        "author": { "@id": "https://typology-auditorre.github.io/#person" },
+        "inLanguage": "ru-RU",
+        "description": "Художественная хроника на стыке профайлинга, психологии и реальной жизни. Двадцать глав о том, как проходит путь от одиночества к пониманию, кто на самом деле стоит перед тобой."
+      },
+      {
+        "@type": "Service",
+        "@id": "https://typology-auditorre.github.io/#services",
+        "name": "Разбор характера по чертам лица и психософия",
+        "provider": { "@id": "https://typology-auditorre.github.io/#person" },
+        "areaServed": "RU",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Форматы разбора",
+          "itemListElement": [
+            { "@type": "Offer", "name": "Краткий разбор", "price": "5000", "priceCurrency": "RUB" },
+            { "@type": "Offer", "name": "Полный разбор", "price": "20000", "priceCurrency": "RUB" },
+            { "@type": "Offer", "name": "Полное погружение", "price": "30000", "priceCurrency": "RUB" },
+            { "@type": "Offer", "name": "Разбор по психософии", "price": "10000", "priceCurrency": "RUB" }
+          ]
+        }
+      }
+    ]
+  }
+  </script>
+
   <!-- Favicon: тлеющий конец верёвки -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111215'/%3E%3Cpath d='M10 26C10 18 12 14 16 10' fill='none' stroke='%233A2E20' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='9' r='2.6' fill='%23F59E0B'/%3E%3Ccircle cx='20' cy='5.5' r='1' fill='%23F59E0B' opacity='.8'/%3E%3C/svg%3E">
 
@@ -33,6 +96,8 @@
   <link rel="stylesheet" href="styles/app.min.css">
 </head>
 <body class="bg-canvas text-ink-main font-sans antialiased selection:bg-primary/25 selection:text-primary-light">
+
+  <a class="skip-link" href="#top">Перейти к содержанию</a>
 
   <!-- ==========================================
        ФИТИЛЬ ПОД ШАПОЙ (телефон) и ГОРЯЩАЯ ВЕРЁВКА (десктоп)
@@ -142,12 +207,15 @@
             <div class="max-w-md sm:max-w-xl lg:max-w-md mx-auto lg:ml-auto rounded-2xl overflow-hidden border border-white/[0.1] bg-surface">
               <img
                 src="images/hero-real.webp"
+                srcset="images/hero-real-480.webp 480w, images/hero-real.webp 800w"
+                sizes="(min-width: 1024px) 448px, (min-width: 640px) 576px, 100vw"
                 alt="Портрет Сергея Хомченко"
-                width="1200"
-                height="1500"
+                width="800"
+                height="1000"
                 class="w-full h-auto aspect-[4/5] object-cover"
                 loading="eager"
                 fetchpriority="high"
+                decoding="async"
               >
               <figcaption class="figure-caption">
                 <span>Сергей Хомченко</span>
@@ -192,7 +260,7 @@
           </div>
           <figure class="md:col-span-3 reveal-on-scroll">
             <div class="rounded-xl overflow-hidden border border-white/[0.1] bg-surface">
-              <img src="images/story-1-factory.webp" alt="Фото с завода: станок и производство" width="1200" height="800" class="w-full h-auto aspect-[3/2] object-cover" loading="lazy">
+              <img src="images/story-1-factory.webp" srcset="images/story-1-factory-600.webp 600w, images/story-1-factory.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Фото с завода: станок и производство" width="1200" height="800" class="w-full h-auto aspect-[3/2] object-cover" loading="lazy" decoding="async">
               <figcaption class="figure-caption"><span>20 лет, работа на заводе</span></figcaption>
             </div>
           </figure>
@@ -232,7 +300,7 @@
             <p class="mt-4 text-base text-ink-muted leading-relaxed">Летом уволился из найма и переехал в Москву начинать с нуля.</p>
             <figure class="mt-6">
               <div class="rounded-xl overflow-hidden border border-white/[0.1] bg-surface">
-                <img src="images/story-2-turning-point.webp" alt="Фото периода переезда и перемен" width="1200" height="800" class="w-full h-auto aspect-[3/2] object-cover" loading="lazy">
+                <img src="images/story-2-turning-point.webp" srcset="images/story-2-turning-point-600.webp 600w, images/story-2-turning-point.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Фото периода переезда и перемен" width="1200" height="800" class="w-full h-auto aspect-[3/2] object-cover" loading="lazy" decoding="async">
               <figcaption class="figure-caption"><span>После переезда в Москву</span></figcaption>
               </div>
             </figure>
@@ -267,7 +335,7 @@
             </ul>
             <figure class="mt-6">
               <div class="rounded-xl overflow-hidden border border-white/[0.1] bg-surface">
-                <img src="images/story-3-rebuild.webp" alt="Фото периода пересборки: спорт и работа" width="1200" height="800" class="w-full h-auto aspect-[3/2] object-cover" loading="lazy">
+                <img src="images/story-3-rebuild.webp" srcset="images/story-3-rebuild-600.webp 600w, images/story-3-rebuild.webp 1200w" sizes="(min-width: 768px) 720px, 100vw" alt="Фото периода пересборки: спорт и работа" width="1200" height="800" class="w-full h-auto aspect-[3/2] object-cover" loading="lazy" decoding="async">
               <figcaption class="figure-caption"><span>Первые рабочие разборы из дома</span></figcaption>
               </div>
             </figure>
@@ -404,6 +472,10 @@
             <div class="rounded-2xl bg-surface border border-white/[0.08] p-6">
               <div class="text-xs text-ink-subtle">Быстрый скан · 10 секунд</div>
               <div id="brow-result" class="mt-3 space-y-3" aria-live="polite"></div>
+              <div class="mt-4 flex flex-wrap items-center gap-3">
+                <button id="brow-copy" type="button" class="min-h-11 px-4 rounded-full bg-surface-elevated border border-white/[0.1] text-xs text-ink-main hover:border-primary/50 transition-colors">Скопировать результат</button>
+                <a href="#pricing" class="text-xs text-primary hover:text-primary-light underline underline-offset-2">Хочу полный разбор</a>
+              </div>
             </div>
           </div>
         </div>
@@ -676,6 +748,7 @@
 
         <!-- Финальный призыв -->
         <div class="mt-14 text-center">
+          <p class="font-mono text-xs tracking-wide text-primary mb-3">Верёвка догорела</p>
           <p class="text-lg sm:text-xl text-ink-main font-medium max-w-xl mx-auto leading-relaxed">Есть вопрос по разбору или хочешь проверить, подойдёт ли он в твоей ситуации? Просто напиши мне в Telegram — без навязчивых продаж и скриптов. Отвечаю лично.</p>
           <a href="https://t.me/serezhe" target="_blank" rel="noopener" class="mt-7 inline-flex items-center justify-center min-h-14 px-9 rounded-full bg-primary hover:bg-primary-light text-canvas font-display font-bold text-base transition-[background-color,transform] duration-150 active:scale-[0.97]">
             Написать Сергею в Telegram
@@ -775,6 +848,13 @@
             mobileMenu.classList.add('hidden');
             menuBtn.setAttribute('aria-expanded', 'false');
           });
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+            menuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenu.classList.add('hidden');
+            menuBtn.focus();
+          }
         });
       }
 
@@ -961,6 +1041,27 @@
         });
       });
       renderBrow();
+
+      const browCopy = document.getElementById('brow-copy');
+      if (browCopy) {
+        browCopy.addEventListener('click', async () => {
+          const lines = ['Быстрый скан по бровям:'];
+          for (const group of ['slope', 'height', 'form']) lines.push('• ' + BROW_DATA[group][browState[group]].label);
+          lines.push('', BROW_COMBOS[browState.slope + '|' + browState.height + '|' + browState.form] || '');
+          lines.push('', 'Полный разбор — https://typology-auditorre.github.io/#pricing');
+          const text = lines.join('\n');
+          let ok = false;
+          try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+          if (!ok) {
+            const ta = document.createElement('textarea');
+            ta.value = text; document.body.appendChild(ta); ta.select();
+            try { ok = document.execCommand('copy'); } catch (e) {}
+            ta.remove();
+          }
+          browCopy.textContent = ok ? 'Скопировано ✓' : 'Не удалось скопировать';
+          setTimeout(() => { browCopy.textContent = 'Скопировать результат'; }, 2000);
+        });
+      }
 
       /* --- 6. ВИДЕО-ОТЗЫВЫ: ЛЕНИВЫЕ ПЛЕЕРЫ (Олег 9:16, Кирилл 16:9) ---
          Ролик грузится только по действию посетителя, поэтому при загрузке

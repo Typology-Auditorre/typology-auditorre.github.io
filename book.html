@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Горящая верёвка — книга · Сергей Хомченко</title>
-  <meta name="description" content="Художественная хроника на стыке профайлинга, психологии и реальной жизни. Двадцать глав о том, как проходит путь от одиночества к пониманию, кто на самом деле стоит перед тобой.">
+  <meta name="description" content="Художественная хроника на стыке профайлинга, психологии и реальной жизни. Двадцать глав о пути от одиночества к пониманию, кто стоит перед тобой.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://typology-auditorre.github.io/book.html">
   <meta property="og:title" content="Книга «Горящая верёвка» — Сергей Хомченко">
@@ -13,6 +13,37 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Книга «Горящая верёвка» — Сергей Хомченко">
+  <meta name="twitter:description" content="Художественная хроника на стыке профайлинга, психологии и реальной жизни. Двадцать глав.">
+  <meta name="twitter:image" content="https://typology-auditorre.github.io/images/og-preview.jpg">
+  <link rel="canonical" href="https://typology-auditorre.github.io/book.html">
+  <meta name="theme-color" content="#111215">
+  <meta property="og:site_name" content="Тень Сергея">
+  <meta property="og:image:alt" content="Книга «Горящая верёвка» — Сергей Хомченко">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Book",
+        "@id": "https://typology-auditorre.github.io/book.html#book",
+        "name": "Горящая верёвка",
+        "url": "https://typology-auditorre.github.io/book.html",
+        "author": { "@type": "Person", "name": "Сергей Хомченко", "url": "https://typology-auditorre.github.io/" },
+        "inLanguage": "ru-RU",
+        "description": "Художественная хроника на стыке профайлинга, психологии и реальной жизни. Двадцать глав о том, как проходит путь от одиночества к пониманию, кто на самом деле стоит перед тобой."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Главная", "item": "https://typology-auditorre.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Книга «Горящая верёвка»", "item": "https://typology-auditorre.github.io/book.html" }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111215'/%3E%3Cpath d='M10 26C10 18 12 14 16 10' fill='none' stroke='%233A2E20' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='9' r='2.6' fill='%23F59E0B'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,6 +51,8 @@
   <link rel="stylesheet" href="styles/app.min.css">
 </head>
 <body class="bg-canvas text-ink-main font-sans antialiased">
+
+  <a class="skip-link" href="#book-main">Перейти к содержанию</a>
 
   <div class="fuse-top md:hidden" id="fuse-top" aria-hidden="true"></div>
   <aside class="fixed right-2 sm:right-4 lg:right-6 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-center pointer-events-none" aria-hidden="true">
@@ -43,13 +76,26 @@
     </div>
   </header>
 
-  <main class="pt-24 md:pt-28 pb-20">
+  <main id="book-main" class="pt-24 md:pt-28 pb-20">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <div class="text-center mb-10">
         <h1 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">Книга «Горящая верёвка»</h1>
         <p class="mt-3 text-primary">Художественная хроника на стыке профайлинга, психологии и реальной жизни</p>
         <p class="mt-4 text-sm text-ink-muted max-w-xl mx-auto leading-relaxed">История героя, который читает людей не по картам Таро, а по чертам лица, мимике и логике поступков. Двадцать глав о том, как проходит путь от одиночества и собственных ошибок к пониманию, кто на самом деле стоит перед тобой — и с кем вообще можно идти в разведку.</p>
-        <p class="mt-2 text-xs font-mono text-ink-subtle">Полное издание · 20 глав</p>
+        <p class="mt-2 text-xs font-mono text-ink-subtle">Полное издание · 20 глав · прочитано <span id="book-progress-label">0%</span></p>
+      </div>
+
+      <div class="mb-10">
+        <form id="book-search" role="search" class="flex gap-2">
+          <label class="sr-only" for="book-search-input">Поиск по книге</label>
+          <input id="book-search-input" type="search" placeholder="Поиск по книге…" autocomplete="off" class="book-search-input flex-1 min-w-0 min-h-12 px-4 rounded-xl bg-surface border border-white/[0.12] text-sm text-ink-main placeholder:text-ink-subtle focus:border-primary">
+          <button type="submit" class="min-h-12 px-5 rounded-xl bg-surface-elevated border border-white/[0.12] text-sm text-ink-main hover:border-primary/50 transition-colors">Найти</button>
+        </form>
+        <div id="book-search-results" class="hidden mt-3 rounded-xl bg-surface border border-white/[0.08] p-4 text-sm" aria-live="polite"></div>
+        <div id="book-continue" class="hidden mt-3 rounded-xl bg-primary/10 border border-primary/30 p-4 text-sm">
+          <span class="text-ink-muted">Вы остановились на: </span><span id="book-continue-title" class="text-ink-main font-semibold"></span>
+          <a id="book-continue-link" href="#ch1" class="ml-1 text-primary underline underline-offset-2 hover:text-primary-light">Продолжить →</a>
+        </div>
       </div>
 
       <div class="book-content">
@@ -1265,6 +1311,165 @@
       window.addEventListener('scroll', setBurn, { passive: true });
       window.addEventListener('resize', setBurn, { passive: true });
       setBurn();
+
+      /* --- Книга: прогресс чтения, «продолжить», оглавление, поиск --- */
+      const chapters = Array.from(document.querySelectorAll('article.chapter'));
+      const progressLabel = document.getElementById('book-progress-label');
+      const continueBox = document.getElementById('book-continue');
+      const continueTitle = document.getElementById('book-continue-title');
+      const continueLink = document.getElementById('book-continue-link');
+      const STORE_KEY = 'tss-book-progress';
+
+      const chapterTitle = (ch) => {
+        const t = ch.querySelector('.chapter-title');
+        return t ? t.textContent.trim() : '';
+      };
+
+      const chapterAtScroll = () => {
+        const probe = window.scrollY + 160;
+        let current = chapters[0] || null;
+        for (const ch of chapters) {
+          if (ch.getBoundingClientRect().top + window.scrollY <= probe) current = ch;
+        }
+        return current;
+      };
+
+      const updateBookProgress = () => {
+        if (!chapters.length) return;
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        const pct = max > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / max) * 100))) : 0;
+        if (progressLabel) progressLabel.textContent = pct + '%';
+        const cur = chapterAtScroll();
+        if (cur && cur.id) {
+          if (window.scrollY > 200) {
+            try { localStorage.setItem(STORE_KEY, JSON.stringify({ id: cur.id, title: chapterTitle(cur), pct: pct, ts: Date.now() })); } catch (e) {}
+          }
+          document.querySelectorAll('.toc-list a').forEach((a) => {
+            const isCurrent = a.getAttribute('href') === '#' + cur.id;
+            a.classList.toggle('is-current', isCurrent);
+            if (isCurrent) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+          });
+        }
+      };
+
+      let progressRaf = false;
+      window.addEventListener('scroll', () => {
+        if (progressRaf) return;
+        progressRaf = true;
+        requestAnimationFrame(() => { progressRaf = false; updateBookProgress(); });
+      }, { passive: true });
+      window.addEventListener('resize', updateBookProgress, { passive: true });
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+        if (saved && saved.id && document.getElementById(saved.id) && (saved.pct || 0) >= 2) {
+          continueTitle.textContent = saved.title || saved.id;
+          continueLink.href = '#' + saved.id;
+          continueBox.classList.remove('hidden');
+        }
+      } catch (e) {}
+      updateBookProgress();
+
+      /* Поиск по книге */
+      const searchForm = document.getElementById('book-search');
+      const searchInput = document.getElementById('book-search-input');
+      const searchResults = document.getElementById('book-search-results');
+      let searchTimer = null;
+
+      const clearHits = () => {
+        document.querySelectorAll('mark.book-hit').forEach((m) => {
+          const parent = m.parentNode;
+          parent.replaceChild(document.createTextNode(m.textContent), m);
+          parent.normalize();
+        });
+      };
+
+      const highlightIn = (root, query) => {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const needle = query.toLowerCase();
+        let node;
+        while ((node = walker.nextNode())) {
+          const i = node.nodeValue.toLowerCase().indexOf(needle);
+          if (i >= 0) {
+            const range = document.createRange();
+            range.setStart(node, i);
+            range.setEnd(node, i + query.length);
+            const mark = document.createElement('mark');
+            mark.className = 'book-hit';
+            range.surroundContents(mark);
+            mark.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            return;
+          }
+        }
+      };
+
+      const runSearch = () => {
+        if (!searchInput || !searchResults) return;
+        const q = searchInput.value.trim();
+        clearHits();
+        searchResults.innerHTML = '';
+        if (q.length < 2) { searchResults.classList.add('hidden'); return; }
+        const hits = chapters.filter((ch) => ch.textContent.toLowerCase().indexOf(q.toLowerCase()) !== -1);
+        searchResults.classList.remove('hidden');
+        if (!hits.length) {
+          searchResults.textContent = 'Ничего не найдено — попробуйте другое слово.';
+          return;
+        }
+        const head = document.createElement('div');
+        head.className = 'text-xs text-ink-subtle';
+        head.textContent = 'Найдено глав: ' + hits.length;
+        searchResults.appendChild(head);
+        const list = document.createElement('ul');
+        list.className = 'mt-3 space-y-3';
+        hits.slice(0, 15).forEach((ch) => {
+          const flat = ch.textContent.replace(/\s+/g, ' ').trim();
+          const i = flat.toLowerCase().indexOf(q.toLowerCase());
+          const start = Math.max(0, i - 50);
+          const snippet = (start > 0 ? '…' : '') + flat.slice(start, i + q.length + 50) + '…';
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + ch.id;
+          a.setAttribute('data-hit-ch', ch.id);
+          a.className = 'block rounded-lg border border-white/[0.08] p-3 hover:border-primary/50 transition-colors';
+          const t = document.createElement('span');
+          t.className = 'block font-display font-semibold text-ink-main';
+          t.textContent = chapterTitle(ch);
+          const s = document.createElement('span');
+          s.className = 'mt-1 block text-xs text-ink-muted';
+          s.textContent = snippet;
+          a.appendChild(t); a.appendChild(s); li.appendChild(a); list.appendChild(li);
+        });
+        searchResults.appendChild(list);
+      };
+
+      if (searchForm && searchInput) {
+        searchForm.addEventListener('submit', (e) => { e.preventDefault(); runSearch(); });
+        searchInput.addEventListener('input', () => {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(runSearch, 300);
+        });
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') { searchInput.value = ''; runSearch(); }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === '/' && document.activeElement !== searchInput) { e.preventDefault(); searchInput.focus(); }
+        });
+      }
+
+      if (searchResults) {
+        searchResults.addEventListener('click', (e) => {
+          const link = e.target.closest('a[data-hit-ch]');
+          if (!link) return;
+          e.preventDefault();
+          const ch = document.getElementById(link.getAttribute('data-hit-ch'));
+          if (!ch) return;
+          const q = searchInput ? searchInput.value.trim() : '';
+          history.replaceState(null, '', '#' + ch.id);
+          ch.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (q) setTimeout(() => highlightIn(ch, q), 350);
+        });
+      }
     });
   </script>
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://typology-auditorre.github.io/sitemap.xml
