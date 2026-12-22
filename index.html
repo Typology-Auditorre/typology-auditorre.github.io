@@ -103,12 +103,24 @@
     (window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=115272335', 'ym');
     ym(115272335, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
   </script>
-  <noscript><div><img src="https://mc.yandex.ru/watch/115272335" style="position:absolute; left:-9999px;" alt=""></div></noscript>
+  <noscript><style>#intro{display:none!important}</style><div><img src="https://mc.yandex.ru/watch/115272335" style="position:absolute; left:-9999px;" alt=""></div></noscript>
   <!-- /Яндекс.Метрика -->
 </head>
 <body class="bg-canvas text-ink-main font-sans antialiased selection:bg-primary/25 selection:text-primary-light">
 
   <a class="skip-link" href="#top">Перейти к содержанию</a>
+
+  <!-- ==========================================
+       ИНТРО: ГОРЯЩАЯ ВЕРЁВКА (один раз за сессию)
+       Чистый чёрный экран, видео в режиме lighten поверх него.
+       Когда верёвка догорает, слой растворяется и открывает сайт.
+       ========================================== -->
+  <div id="intro" aria-hidden="true">
+    <video id="intro-video" autoplay muted playsinline preload="auto" poster="images/rope-poster.webp" width="1280" height="720">
+      <source src="videos/rope-intro.webm" type="video/webm">
+      <source src="videos/rope-intro.mp4" type="video/mp4">
+    </video>
+  </div>
 
   <!-- ==========================================
        ФИТИЛЬ ПОД ШАПОЙ (телефон) и ГОРЯЩАЯ ВЕРЁВКА (десктоп)
@@ -830,6 +842,53 @@
        ========================================== -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+
+      /* --- 0. ИНТРО: ГОРЯЩАЯ ВЕРЁВКА ---
+         Один раз за сессию; ?intro=1 — форс-повтор; reduced-motion — сразу открываем сайт.
+         Видеослой чисто чёрный, видео в режиме lighten. За 0,4 с до конца ролика
+         (угольки уже ушли вниз) весь слой растворяется за 0,95 с и удаляется. */
+      const intro = document.getElementById('intro');
+      const introVideo = document.getElementById('intro-video');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const forceIntro = new URLSearchParams(location.search).get('intro') === '1';
+      if (forceIntro) sessionStorage.removeItem('introSeen');
+      if (intro) {
+        const removeIntro = () => intro.remove();
+        const fadeIntro = () => {
+          intro.classList.add('intro-fading'); // opacity 1 -> 0 за 950 мс (кривая в CSS)
+          setTimeout(removeIntro, 1000);
+        };
+        if (reducedMotion || (sessionStorage.getItem('introSeen') && !forceIntro)) {
+          removeIntro(); // уже видели или просили не анимировать — сайт сразу
+        } else {
+          sessionStorage.setItem('introSeen', '1');
+          let fadeStarted = false;
+          const startFade = () => {
+            if (fadeStarted) return;
+            fadeStarted = true;
+            fadeIntro();
+          };
+          // слежу за currentTime: за 400 мс до конца начинаю растворение
+          const watchEnd = () => {
+            if (fadeStarted) return;
+            if (introVideo.duration > 0 && introVideo.currentTime >= introVideo.duration - 0.4) { startFade(); return; }
+            requestAnimationFrame(watchEnd);
+          };
+          requestAnimationFrame(watchEnd);
+          introVideo.addEventListener('ended', startFade);
+          // фолбэк: автоплей заблокирован или файл не пришёл — не держим чёрный экран
+          const fallback = () => {
+            if (fadeStarted) return;
+            fadeStarted = true;
+            introVideo.classList.add('hidden');
+            setTimeout(fadeIntro, 400);
+          };
+          introVideo.addEventListener('error', fallback);
+          introVideo.addEventListener('stalled', fallback);
+          const p = introVideo.play();
+          if (p) p.catch(fallback);
+        }
+      }
 
       /* --- 1. ГОРЯЩАЯ ВЕРЁВКА: доля прогара от скролла --- */
       const rope = document.getElementById('rope');
