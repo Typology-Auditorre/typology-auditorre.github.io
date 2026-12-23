@@ -115,11 +115,12 @@
        Чистый чёрный экран, видео в режиме lighten поверх него.
        Когда верёвка догорает, слой растворяется и открывает сайт.
        ========================================== -->
-  <div id="intro" aria-hidden="true">
-    <video id="intro-video" autoplay muted playsinline preload="auto" poster="images/rope-poster.webp" width="1280" height="720">
+  <div id="intro" role="region" aria-label="Интро с горящей верёвкой">
+    <video id="intro-video" aria-hidden="true" tabindex="-1" autoplay muted playsinline preload="auto" poster="images/rope-poster.webp" width="1280" height="720">
       <source src="videos/rope-intro.webm" type="video/webm">
       <source src="videos/rope-intro.mp4" type="video/mp4">
     </video>
+    <button type="button" id="intro-skip" class="intro-skip" aria-label="Пропустить интро">Пропустить интро</button>
   </div>
 
   <!-- ==========================================
@@ -849,14 +850,21 @@
          (угольки уже ушли вниз) весь слой растворяется за 0,95 с и удаляется. */
       const intro = document.getElementById('intro');
       const introVideo = document.getElementById('intro-video');
+      const introSkip = document.getElementById('intro-skip');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const forceIntro = new URLSearchParams(location.search).get('intro') === '1';
       if (forceIntro) sessionStorage.removeItem('introSeen');
       if (intro) {
         const removeIntro = () => intro.remove();
+        let manualSkip = false;
         const fadeIntro = () => {
           intro.classList.add('intro-fading'); // opacity 1 -> 0 за 950 мс (кривая в CSS)
-          setTimeout(removeIntro, 1000);
+          setTimeout(() => {
+            removeIntro();
+            if (manualSkip) {
+              document.querySelector('#hero a[href^="#"], #hero a[href*="t.me"]')?.focus({ preventScroll: true });
+            }
+          }, 950);
         };
         if (reducedMotion || (sessionStorage.getItem('introSeen') && !forceIntro)) {
           removeIntro(); // уже видели или просили не анимировать — сайт сразу
@@ -876,6 +884,22 @@
           };
           requestAnimationFrame(watchEnd);
           introVideo.addEventListener('ended', startFade);
+          const skipIntro = (method) => {
+            if (!intro.isConnected || manualSkip) return;
+            manualSkip = true;
+            introVideo.pause();
+            if (typeof window.ym === 'function') {
+              window.ym(115272335, 'reachGoal', 'intro_skip', { method });
+            }
+            if (!fadeStarted) {
+              fadeStarted = true;
+              fadeIntro();
+            }
+          };
+          introSkip?.addEventListener('click', () => skipIntro('button'));
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !event.repeat && intro.isConnected) skipIntro('escape');
+          });
           // фолбэк: автоплей заблокирован или файл не пришёл — не держим чёрный экран
           const fallback = () => {
             if (fadeStarted) return;
